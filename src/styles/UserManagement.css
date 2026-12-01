@@ -1,0 +1,318 @@
+
+/* =====================================
+   USER MANAGEMENT
+===================================== */
+
+.user-management {
+  width: 100%;
+  color: #25236b;
+}
+
+/* PAGE HEADING */
+
+.user-management-heading {
+  margin-bottom: 42px;
+}
+
+.user-management-heading h2 {
+  margin: 0 0 7px;
+  color: #25236b;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.user-management-heading p {
+  margin: 0;
+  color: #85859f;
+  font-size: 12px;
+}
+
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
+.user-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+  margin-bottom: 19px;
+}
+
+.user-summary-card {
+  min-width: 0;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #e3e3ef;
+  border-radius: 7px;
+}
+
+.user-summary-card span {
+  display: block;
+  color: #85859f;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.user-summary-card h3 {
+  margin: 0;
+  color: #25236b;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* =====================================
+   MANAGEMENT TABS
+===================================== */
+
+.user-management-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.user-management-tabs button {
+  min-width: 145px;
+  padding: 9px 13px;
+  background: #ffffff;
+  color: #25236b;
+  border: 1px solid #e1e1ed;
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.user-management-tabs button:hover {
+  background: #f0effb;
+}
+
+.user-management-tabs button.active {
+  background: #25236b;
+  color: #ffffff;
+  border-color: #25236b;
+}
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+.user-management-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(120px, 0.8fr) minmax(120px, 0.8fr) minmax(150px, 1.9fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.user-management-filters input,
+.user-management-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #e1e1ed;
+  border-radius: 7px;
+  outline: none;
+  color: #25236b;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.user-management-filters input:focus,
+.user-management-filters select:focus {
+  border-color: #000080;
+}
+
+.user-management-filters input::placeholder {
+  color: #25236b;
+}
+
+.user-password-notice {
+  color: #85859f;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =====================================
+   USER TABLE
+===================================== */
+
+.user-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e3e3ef;
+  border-radius: 8px;
+}
+
+.user-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.user-table thead {
+  background: #ecebfa;
+}
+
+.user-table th {
+  padding: 13px 15px;
+  color: #777794;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.user-table td {
+  padding: 11px 15px;
+  border-bottom: 1px solid #e8e8f1;
+  color: #25236b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.user-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.user-table tbody tr:hover {
+  background: #fafaff;
+}
+
+/* NAME AND USERNAME */
+
+.user-table td:first-child strong {
+  display: block;
+  color: #25236b;
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.user-table td:first-child small {
+  display: block;
+  color: #85859f;
+  font-size: 9px;
+}
+
+/* =====================================
+   ACCOUNT STATUS
+===================================== */
+
+.user-status {
+  display: inline-block;
+  min-width: 46px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 9px;
+}
+
+.user-status.active {
+  background: #e7f5ef;
+  color: #08764f;
+}
+
+.user-status.suspended {
+  background: #fcebed;
+  color: #c63d4e;
+}
+
+.user-status.pending {
+  background: #fff4dc;
+  color: #a36b00;
+}
+
+/* =====================================
+   PASSWORD AND ACTION
+===================================== */
+
+.user-password-text {
+  color: #85859f;
+  font-size: 10px;
+}
+
+.user-manage-button {
+  padding: 5px 0;
+  background: transparent;
+  border: none;
+  color: #25236b;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-manage-button:hover {
+  color: #0000a0;
+  text-decoration: underline;
+}
+
+/* EMPTY STATE */
+
+.user-empty-state {
+  height: 100px;
+  text-align: center;
+  color: #85859f !important;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .user-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .user-management-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .user-password-notice {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-management-heading {
+    margin-bottom: 25px;
+  }
+
+  .user-management-heading h2 {
+    font-size: 21px;
+  }
+
+  .user-summary-grid {
+    gap: 10px;
+  }
+
+  .user-summary-card {
+    padding: 11px;
+  }
+
+  .user-summary-card h3 {
+    font-size: 20px;
+  }
+
+  .user-management-tabs {
+    width: 100%;
+  }
+
+  .user-management-tabs button {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .user-management-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .user-password-notice {
+    padding: 3px 0;
+  }
+}
