@@ -1,155 +1,170 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   Upload,
-  Eye,
   FileText,
   ExternalLink,
   X,
+  AlertTriangle,
+  Filter,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 import "../../styles/AccreditationChecklist.css";
 
-function AccreditationChecklist() {
-  const [selectedProgram, setSelectedProgram] = useState("BSIT");
+const initialIndicators = [
+  {
+    id: "1A.1",
+    indicator: "Vision Statement.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "Vision_statement.pdf",
+    status: "Accepted",
+    viewed: "Yes",
+    remarks: "Accepted by OQAMS",
+    area: "Area I",
+  },
+  {
+    id: "1A.2",
+    indicator: "Mission Statement.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "Mission_statement.pdf",
+    status: "Accepted",
+    viewed: "Yes",
+    remarks: "Matches indicator",
+    area: "Area I",
+  },
+  {
+    id: "1A.3",
+    indicator: "Statement of the Goals of the Academic Unit.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "College_goals.pdf",
+    status: "Accepted",
+    viewed: "Yes",
+    remarks: "Approved copy verified",
+    area: "Area I",
+  },
+  {
+    id: "1A.4",
+    indicator: "Statement of the Program Objectives.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "Program_objectives.pdf",
+    status: "To review",
+    viewed: "No",
+    remarks: "Check program alignment",
+    area: "Area I",
+  },
+  {
+    id: "1A.5",
+    indicator: "Copy of the Charter of the Institution.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "Institution_charter.pdf",
+    status: "Accepted",
+    viewed: "Yes",
+    remarks: "Certified copy",
+    area: "Area I",
+  },
+  {
+    id: "1A.6",
+    indicator:
+      "Minutes of Meetings on the formulation, review and revision of the VMGO.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "VMGO_minutes.pdf",
+    status: "Revision",
+    viewed: "Yes",
+    remarks: "Missing signed page",
+    area: "Area I",
+  },
+  {
+    id: "1A.7",
+    indicator:
+      "File Copies of Letters of Invitation to Participants.",
+    att: "—",
+    exh: "—",
+    rating: "—",
+    evidence: "",
+    status: "Missing",
+    viewed: "No",
+    remarks: "Assigned staff notified",
+    area: "Area I",
+  },
+  {
+    id: "1A.8",
+    indicator: "Attendance Record of Stakeholder-Participants.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "",
+    status: "Missing",
+    viewed: "No",
+    remarks: "Assigned staff notified",
+    area: "Area I",
+  },
+  {
+    id: "1A.9",
+    indicator:
+      "Copies of CMOs relevant to VMGO formulation, if any.",
+    att: "1",
+    exh: "—",
+    rating: "—",
+    evidence: "Relevant_CMOs.pdf",
+    status: "To review",
+    viewed: "No",
+    remarks: "Verify applicability",
+    area: "Area I",
+  },
+];
+
+function AccreditationChecklist({
+  initialProgram = "BSIT",
+  initialIncompleteOnly = false,
+}) {
+  const [selectedProgram, setSelectedProgram] = useState(initialProgram);
   const [selectedArea, setSelectedArea] = useState("All 10 areas");
   const [selectedLevel, setSelectedLevel] = useState("Level I");
-  const [showRevisions, setShowRevisions] = useState(false);
+
+  const [showIncompleteOnly, setShowIncompleteOnly] =
+    useState(initialIncompleteOnly);
+
   const [showUploadPanel, setShowUploadPanel] = useState(false);
   const [uploadTarget, setUploadTarget] = useState("1A.4");
   const [selectedFile, setSelectedFile] = useState(null);
 
-  const programs = [
-    "BSIT",
-    "BSHM",
-    "BSHRM",
-    "BSMM",
-  ];
+  const [selectedIndicator, setSelectedIndicator] = useState(null);
 
-  const indicators = [
-    {
-      id: "1A.1",
-      indicator: "Vision Statement.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "Vision_statement.pdf",
-      status: "Accepted",
-      viewed: "Yes",
-      remarks: "Accepted by OQAMS",
-      area: "Area I",
-    },
-    {
-      id: "1A.2",
-      indicator: "Mission Statement.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "Mission_statement.pdf",
-      status: "Accepted",
-      viewed: "Yes",
-      remarks: "Matches indicator",
-      area: "Area I",
-    },
-    {
-      id: "1A.3",
-      indicator: "Statement of the Goals of the Academic Unit.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "College_goals.pdf",
-      status: "Accepted",
-      viewed: "Yes",
-      remarks: "Approved copy verified",
-      area: "Area I",
-    },
-    {
-      id: "1A.4",
-      indicator: "Statement of the Program Objectives.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "Program_objectives.pdf",
-      status: "To review",
-      viewed: "No",
-      remarks: "Check program alignment",
-      area: "Area I",
-    },
-    {
-      id: "1A.5",
-      indicator: "Copy of the Charter of the Institution.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "Institution_charter.pdf",
-      status: "Accepted",
-      viewed: "Yes",
-      remarks: "Certified copy",
-      area: "Area I",
-    },
-    {
-      id: "1A.6",
-      indicator: "Minutes of Meetings on the formulation, review and revision of the VMGO.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "VMGO_minutes.pdf",
-      status: "Revision",
-      viewed: "Yes",
-      remarks: "Missing signed page",
-      area: "Area I",
-    },
-    {
-      id: "1A.7",
-      indicator: "File Copies of Letters of Invitation to Participants.",
-      att: "—",
-      exh: "—",
-      rating: "—",
-      evidence: "",
-      status: "Missing",
-      viewed: "No",
-      remarks: "Assigned staff notified",
-      area: "Area I",
-    },
-    {
-      id: "1A.8",
-      indicator: "Attendance Record of Stakeholder-Participants.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "",
-      status: "Missing",
-      viewed: "No",
-      remarks: "Assigned staff notified",
-      area: "Area I",
-    },
-    {
-      id: "1A.9",
-      indicator: "Copies of CMOs relevant to VMGO formulation, if any.",
-      att: "1",
-      exh: "—",
-      rating: "—",
-      evidence: "Relevant_CMOs.pdf",
-      status: "To review",
-      viewed: "No",
-      remarks: "Verify applicability",
-      area: "Area I",
-    },
-  ];
+  const [checklistItems, setChecklistItems] =
+    useState(initialIndicators);
 
-  const [checklistItems, setChecklistItems] = useState(indicators);
+  // Update when dashboard sends a new program or filter.
+  useEffect(() => {
+    setSelectedProgram(initialProgram);
+    setShowIncompleteOnly(initialIncompleteOnly);
+  }, [initialProgram, initialIncompleteOnly]);
+
+  const programs = ["BSIT", "BSHM", "BSHRM", "BSMM"];
+
+  const incompleteStatuses = ["Missing", "Revision", "To review"];
 
   const filteredItems = checklistItems.filter((item) => {
     const matchesArea =
       selectedArea === "All 10 areas" ||
       item.area === selectedArea;
 
-    const matchesRevision =
-      !showRevisions || item.status === "Revision";
+    const matchesIncomplete =
+      !showIncompleteOnly ||
+      incompleteStatuses.includes(item.status);
 
-    return matchesArea && matchesRevision;
+    return matchesArea && matchesIncomplete;
   });
 
   const linkedCount = checklistItems.filter(
@@ -166,6 +181,14 @@ function AccreditationChecklist() {
 
   const missingCount = checklistItems.filter(
     (item) => item.status === "Missing"
+  ).length;
+
+  const reviewCount = checklistItems.filter(
+    (item) => item.status === "To review"
+  ).length;
+
+  const incompleteCount = checklistItems.filter((item) =>
+    incompleteStatuses.includes(item.status)
   ).length;
 
   const handleUpload = () => {
@@ -202,15 +225,14 @@ function AccreditationChecklist() {
       return;
     }
 
-    toast("This is a sample evidence filename. No actual file is attached.", {
-      icon: "ℹ️",
-    });
+    toast(
+      "This is a sample evidence filename. No actual file is attached.",
+      { icon: "ℹ️" }
+    );
   };
 
   return (
     <section className="accreditation-checklist">
-
-      {/* PAGE HEADING */}
       <div className="checklist-breadcrumb">
         Workspace / Accreditation checklist
       </div>
@@ -234,6 +256,7 @@ function AccreditationChecklist() {
                   ? "Bachelor of Science in Hotel and Restaurant Management"
                   : "Bachelor of Science in Marketing Management"}
           </strong>
+
           <small>{selectedProgram} Program</small>
           <span className="checklist-instrument">PSV Instrument</span>
         </div>
@@ -249,9 +272,32 @@ function AccreditationChecklist() {
         </div>
       </div>
 
+      {/* INCOMPLETE SUMMARY */}
+      {showIncompleteOnly && (
+        <div className="checklist-incomplete-banner">
+          <div>
+            <AlertTriangle size={20} />
+            <div>
+              <strong>Incomplete Evidence</strong>
+              <p>
+                Showing indicators marked Missing, Revision, or To review.
+              </p>
+            </div>
+          </div>
+
+          <strong>{incompleteCount} item(s)</strong>
+
+          <button
+            type="button"
+            onClick={() => setShowIncompleteOnly(false)}
+          >
+            Show all indicators
+          </button>
+        </div>
+      )}
+
       {/* FILTERS AND ACTIONS */}
       <div className="checklist-toolbar">
-
         <div className="checklist-filters">
           <select
             value={selectedProgram}
@@ -295,11 +341,14 @@ function AccreditationChecklist() {
           <button
             type="button"
             className={`checklist-revision-button ${
-              showRevisions ? "selected" : ""
+              showIncompleteOnly ? "selected" : ""
             }`}
-            onClick={() => setShowRevisions((previous) => !previous)}
+            onClick={() => setShowIncompleteOnly((previous) => !previous)}
           >
-            {showRevisions ? "Show all indicators" : "View revisions"}
+            <Filter size={15} />
+            {showIncompleteOnly
+              ? "Show all indicators"
+              : "View incomplete"}
           </button>
 
           <button
@@ -313,9 +362,20 @@ function AccreditationChecklist() {
         </div>
       </div>
 
+      {/* INCOMPLETE COUNTS */}
+      {showIncompleteOnly && (
+        <div className="checklist-incomplete-counts">
+          <span>Missing: <strong>{missingCount}</strong></span>
+          <span>Revision: <strong>{revisionCount}</strong></span>
+          <span>To review: <strong>{reviewCount}</strong></span>
+        </div>
+      )}
+
       {/* PARAMETER HEADING */}
       <div className="checklist-parameter-heading">
-        <h3>Parameter 1.A · Statement of Vision, Mission, Goals and Objectives</h3>
+        <h3>
+          Parameter 1.A · Statement of Vision, Mission, Goals and Objectives
+        </h3>
         <p>
           Workbook columns preserved · Evidence links, review status,
           viewed, and remarks added for OQAMS
@@ -386,16 +446,17 @@ function AccreditationChecklist() {
                   </td>
 
                   <td>{item.viewed}</td>
-                  <td className="checklist-remarks">{item.remarks}</td>
+
+                  <td className="checklist-remarks">
+                    {item.remarks}
+                  </td>
 
                   <td>
                     <button
                       type="button"
                       className="checklist-row-action"
                       title="View indicator details"
-                      onClick={() =>
-                        toast(`${item.id}: ${item.indicator}`)
-                      }
+                      onClick={() => setSelectedIndicator(item)}
                     >
                       <ExternalLink size={14} />
                     </button>
@@ -405,8 +466,8 @@ function AccreditationChecklist() {
             ) : (
               <tr>
                 <td colSpan="9" className="checklist-empty">
-                  {showRevisions
-                    ? "No indicators currently require revision."
+                  {showIncompleteOnly
+                    ? "No incomplete indicators found for this selection."
                     : "No sample indicators available for this area yet."}
                 </td>
               </tr>
@@ -415,24 +476,74 @@ function AccreditationChecklist() {
         </table>
       </div>
 
-      {/* TABLE FOOTER */}
       <div className="checklist-table-footer">
         <span>
-          Showing {filteredItems.length > 0
-            ? `${filteredItems[0].id}–${filteredItems[filteredItems.length - 1].id}`
-            : "0"} · {filteredItems.length} indicators in this parameter
+          {filteredItems.length} indicator(s) displayed
         </span>
 
         <span>Official ratings: not entered</span>
       </div>
 
-      {/* PAGE FOOTER NOTE */}
       <div className="checklist-bottom-note">
         <span>ARCMS · MSU-Naawan · OQAMS</span>
         <span>
           Evidence completeness does not constitute an AACCUP rating.
         </span>
       </div>
+
+      {/* INDICATOR DETAILS */}
+      {selectedIndicator && (
+        <div className="checklist-modal-overlay">
+          <div className="checklist-upload-modal">
+            <div className="checklist-modal-heading">
+              <div>
+                <h3>Indicator Details</h3>
+                <p>{selectedIndicator.id}</p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedIndicator(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <strong>{selectedIndicator.indicator}</strong>
+
+            <p>
+              Area: {selectedIndicator.area}
+            </p>
+
+            <p>
+              Status: {selectedIndicator.status}
+            </p>
+
+            <p>
+              Evidence: {selectedIndicator.evidence || "No evidence attached"}
+            </p>
+
+            <p>
+              Remarks: {selectedIndicator.remarks}
+            </p>
+
+            {!selectedIndicator.evidence && (
+              <button
+                type="button"
+                className="checklist-confirm-upload"
+                onClick={() => {
+                  setUploadTarget(selectedIndicator.id);
+                  setSelectedIndicator(null);
+                  setShowUploadPanel(true);
+                }}
+              >
+                <Upload size={15} />
+                Add Evidence
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* UPLOAD EVIDENCE PANEL */}
       {showUploadPanel && (
@@ -520,7 +631,6 @@ function AccreditationChecklist() {
           </div>
         </div>
       )}
-
     </section>
   );
 }
