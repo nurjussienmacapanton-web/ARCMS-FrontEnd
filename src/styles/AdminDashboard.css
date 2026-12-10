@@ -102,7 +102,7 @@
 }
 
 .admin-profile {
-  gap: 12px;
+  gap: 5px;
   text-align: left;
 }
 
@@ -148,14 +148,14 @@
    SIDEBAR
 ===================================== */
 
-.admin-sidebar {
-  width: 245px;
-  flex-shrink: 0;
-  background: #ffffff;
-  padding: 25px 16px;
+.admin-sidebar-footer {
+  margin-top: 25px;
+  padding: 18px 10px 12px;
+  border-top: 1px solid #e7e7f0;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e7e7f0;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .admin-institution {
@@ -573,4 +573,31 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+/* SIDEBAR CONTACT INFORMATION */
+
+.sidebar-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.sidebar-contact a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #85859f;
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sidebar-contact a:hover {
+  color: #000080;
+}
+
+.sidebar-contact svg {
+  color: #000080;
+  flex-shrink: 0;
 }
