@@ -1,0 +1,262 @@
+
+.checklist-admin-page {
+  width: 100%;
+  padding: 5px;
+}
+
+.checklist-admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 15px;
+}
+
+.checklist-admin-heading h2 {
+  margin: 0 0 6px;
+  color: #20243a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.checklist-admin-heading p {
+  margin: 0;
+  color: #777b8b;
+  font-size: 13px;
+}
+
+.checklist-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #000080;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checklist-add-button:hover {
+  background: #00005c;
+}
+
+.checklist-admin-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e8e9ef;
+  border-radius: 9px;
+}
+
+.checklist-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 9px;
+  background: #f0f0fa;
+  color: #000080;
+}
+
+.checklist-admin-summary h3 {
+  margin: 0 0 4px;
+  color: #20243a;
+  font-size: 21px;
+}
+
+.checklist-admin-summary p {
+  margin: 0;
+  color: #777b8b;
+  font-size: 12px;
+}
+
+.checklist-admin-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e8e9ef;
+  border-radius: 9px;
+}
+
+.checklist-admin-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.checklist-admin-filter label {
+  color: #42465a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.checklist-admin-filter select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdde5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #42465a;
+  font-size: 12px;
+  outline: none;
+}
+
+.checklist-admin-filter select:focus {
+  border-color: #000080;
+}
+
+.checklist-admin-table-section {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e8e9ef;
+  border-radius: 9px;
+}
+
+.checklist-admin-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.checklist-admin-table-heading h3 {
+  margin: 0 0 5px;
+  color: #20243a;
+  font-size: 15px;
+}
+
+.checklist-admin-table-heading p {
+  margin: 0;
+  color: #777b8b;
+  font-size: 11px;
+}
+
+.checklist-admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 230px;
+  padding: 9px 11px;
+  border: 1px solid #dcdde5;
+  border-radius: 6px;
+  color: #777b8b;
+}
+
+.checklist-admin-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #42465a;
+  font-size: 11px;
+}
+
+.checklist-admin-search input::placeholder {
+  color: #a0a2ad;
+}
+
+.checklist-admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.checklist-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.checklist-admin-table th {
+  padding: 13px 12px;
+  background: #f5f5fa;
+  color: #42465a;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.checklist-admin-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eeeeF2;
+  color: #55596b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.checklist-admin-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.checklist-admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.checklist-edit-button,
+.checklist-delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.checklist-edit-button {
+  border: 1px solid #dcdde5;
+  color: #000080;
+}
+
+.checklist-edit-button:hover {
+  background: #f0f0fa;
+}
+
+.checklist-delete-button {
+  border: 1px solid #f1d5d5;
+  color: #d04444;
+}
+
+.checklist-delete-button:hover {
+  background: #fff1f1;
+}
+
+.checklist-admin-empty {
+  padding: 30px !important;
+  color: #888b98 !important;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .checklist-admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .checklist-admin-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist-admin-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .checklist-admin-search {
+    width: 100%;
+  }
+}

@@ -1,0 +1,480 @@
+
+/* =====================================
+   EVIDENCE REVIEW PAGE
+===================================== */
+
+.evidence-review-page {
+  width: 100%;
+  color: #25236b;
+}
+
+.evidence-review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.evidence-review-heading h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.evidence-review-heading p {
+  margin: 0;
+  color: #85859f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* SUMMARY */
+
+.evidence-review-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.evidence-review-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 19px;
+  background: #ffffff;
+  border: 1px solid #e3e3ef;
+  border-radius: 9px;
+}
+
+.evidence-review-summary-card span {
+  color: #85859f;
+  font-size: 12px;
+}
+
+.evidence-review-summary-card strong {
+  color: #25236b;
+  font-size: 27px;
+}
+
+/* TOOLBAR */
+
+.evidence-review-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.evidence-review-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 9px;
+  min-width: 180px;
+  padding: 0 13px;
+  border: 1px solid #dedeea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #85859f;
+}
+
+.evidence-review-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #25236b;
+  font-size: 12px;
+}
+
+.evidence-review-toolbar select {
+  min-width: 145px;
+  padding: 12px;
+  border: 1px solid #dedeea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #25236b;
+  font-size: 12px;
+}
+
+/* TABLE CARD */
+
+.evidence-review-table-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3e3ef;
+  border-radius: 10px;
+}
+
+.evidence-review-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border-bottom: 1px solid #ededf4;
+}
+
+.evidence-review-table-heading h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.evidence-review-table-heading p {
+  margin: 0;
+  color: #85859f;
+  font-size: 11px;
+}
+
+.evidence-review-table-heading > span {
+  color: #85859f;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.evidence-review-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.evidence-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.evidence-review-table th {
+  padding: 14px;
+  background: #f8f8fc;
+  color: #777794;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.evidence-review-table td {
+  padding: 15px 14px;
+  border-top: 1px solid #ededf4;
+  color: #555575;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.evidence-review-indicator {
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.evidence-review-indicator strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #25236b;
+}
+
+.evidence-review-indicator span {
+  display: block;
+  line-height: 1.5;
+}
+
+.evidence-review-filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #000080;
+  font-size: 11px;
+}
+
+.evidence-review-no-file {
+  color: #a16b1d;
+  font-size: 11px;
+}
+
+/* STATUS */
+
+.evidence-review-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.evidence-review-status.accepted {
+  background: #e8f5ed;
+  color: #187849;
+}
+
+.evidence-review-status.to-review {
+  background: #fff4dc;
+  color: #a36c12;
+}
+
+.evidence-review-status.revision {
+  background: #fff0ed;
+  color: #bd4b37;
+}
+
+.evidence-review-status.missing {
+  background: #f0eff5;
+  color: #77728d;
+}
+
+/* REVIEW BUTTON */
+
+.evidence-review-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 6px;
+  background: #ecebfa;
+  color: #000080;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.evidence-review-open-button:hover {
+  background: #deddf5;
+}
+
+.evidence-review-empty-table {
+  padding: 30px !important;
+  color: #85859f !important;
+  text-align: center;
+}
+
+/* REVIEW MODAL */
+
+.evidence-review-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 15, 35, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.evidence-review-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.evidence-review-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 24px;
+  border-bottom: 1px solid #ededf4;
+}
+
+.evidence-review-modal-header span {
+  color: #85859f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.evidence-review-modal-header h3 {
+  margin: 6px 0 0;
+  color: #25236b;
+  font-size: 20px;
+}
+
+.evidence-review-modal-header button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f1f7;
+  color: #555575;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.evidence-review-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 22px 24px;
+}
+
+.evidence-review-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.evidence-review-detail span {
+  color: #85859f;
+  font-size: 11px;
+}
+
+.evidence-review-detail strong {
+  color: #25236b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.evidence-review-file-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #e3e3ef;
+  border-radius: 8px;
+  background: #f8f8fc;
+  color: #777794;
+}
+
+.evidence-review-file-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.evidence-review-file-notice p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.evidence-review-annotation-label {
+  color: #25236b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.evidence-review-modal-body textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #dedeea;
+  border-radius: 7px;
+  outline: none;
+  color: #25236b;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.evidence-review-modal-body textarea:focus {
+  border-color: #000080;
+}
+
+.evidence-review-current-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.evidence-review-current-status > span {
+  color: #85859f;
+  font-size: 12px;
+}
+
+/* MODAL ACTIONS */
+
+.evidence-review-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 18px 24px 23px;
+  border-top: 1px solid #ededf4;
+}
+
+.evidence-review-modal-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.evidence-review-modal-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.evidence-review-save-button {
+  background: #ecebfa;
+  color: #000080;
+}
+
+.evidence-review-revision-button {
+  background: #fff0ed;
+  color: #bd4b37;
+}
+
+.evidence-review-accept-button {
+  background: #e8f5ed;
+  color: #187849;
+}
+
+.evidence-review-pending-button {
+  background: #f0f0f5;
+  color: #555575;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .evidence-review-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evidence-review-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .evidence-review-search {
+    flex-basis: 100%;
+  }
+
+  .evidence-review-toolbar select {
+    flex: 1;
+  }
+}
+
+@media (max-width: 550px) {
+  .evidence-review-heading h2 {
+    font-size: 21px;
+  }
+
+  .evidence-review-summary {
+    gap: 10px;
+  }
+
+  .evidence-review-summary-card {
+    padding: 14px;
+  }
+
+  .evidence-review-modal-actions {
+    flex-direction: column;
+  }
+
+  .evidence-review-modal-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,379 @@
+
+.user-profile-page {
+  width: 100%;
+  padding: 5px;
+}
+
+.user-profile-heading {
+  margin-bottom: 22px;
+}
+
+.user-profile-heading h2 {
+  margin: 0 0 6px;
+  color: #20243a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.user-profile-heading p {
+  margin: 0;
+  color: #777b8b;
+  font-size: 13px;
+}
+
+/* PROFILE OVERVIEW */
+.user-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 22px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e8e9ef;
+  border-radius: 10px;
+}
+
+.user-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0f0fa;
+  color: #000080;
+}
+
+.user-profile-basic-info {
+  flex: 1;
+}
+
+.user-profile-basic-info h3 {
+  margin: 0 0 5px;
+  color: #20243a;
+  font-size: 17px;
+}
+
+.user-profile-basic-info p {
+  margin: 0 0 8px;
+  color: #777b8b;
+  font-size: 12px;
+}
+
+.user-profile-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #edf7ef;
+  color: #32834a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.user-profile-edit-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #000080;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000080;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-profile-edit-button:hover {
+  background: #f0f0fa;
+}
+
+/* PROFILE SECTIONS */
+.user-profile-section {
+  padding: 21px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #e8e9ef;
+  border-radius: 10px;
+}
+
+.user-profile-section-heading {
+  margin-bottom: 20px;
+}
+
+.user-profile-section-heading h3 {
+  margin: 0 0 5px;
+  color: #20243a;
+  font-size: 15px;
+}
+
+.user-profile-section-heading p {
+  margin: 0;
+  color: #777b8b;
+  font-size: 11px;
+}
+
+/* PROFILE DETAILS */
+.user-profile-details-grid,
+.user-profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.user-profile-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  color: #000080;
+}
+
+.user-profile-detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.user-profile-detail small {
+  color: #888b98;
+  font-size: 10px;
+}
+
+.user-profile-detail strong {
+  color: #42465a;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* EDIT PROFILE FORM */
+.user-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.user-profile-field label {
+  color: #42465a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.user-profile-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdde5;
+  border-radius: 6px;
+  color: #42465a;
+  font-size: 12px;
+  outline: none;
+}
+
+.user-profile-field input:focus {
+  border-color: #000080;
+}
+
+.user-profile-field input:disabled {
+  background: #f5f5f8;
+  color: #888b98;
+  cursor: not-allowed;
+}
+
+.user-profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.user-profile-cancel-button,
+.user-profile-save-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-profile-cancel-button {
+  border: 1px solid #dcdde5;
+  background: #ffffff;
+  color: #55596b;
+}
+
+.user-profile-save-button {
+  border: 1px solid #000080;
+  background: #000080;
+  color: #ffffff;
+}
+
+/* ACCOUNT SECURITY */
+.user-profile-security {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.user-profile-security-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #f0f0fa;
+  color: #000080;
+}
+
+.user-profile-security-info {
+  flex: 1;
+}
+
+.user-profile-security-info strong {
+  color: #42465a;
+  font-size: 12px;
+}
+
+.user-profile-security-info p {
+  margin: 5px 0 0;
+  color: #888b98;
+  font-size: 11px;
+}
+
+.user-profile-change-password {
+  padding: 9px 12px;
+  border: 1px solid #000080;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000080;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-profile-change-password:hover {
+  background: #f0f0fa;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .user-profile-card {
+    flex-wrap: wrap;
+  }
+
+  .user-profile-edit-button {
+    margin-left: auto;
+  }
+
+  .user-profile-details-grid,
+  .user-profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-profile-security {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .user-profile-security-info {
+    min-width: 150px;
+  }
+}
+
+
+/* CHANGE PASSWORD MODAL */
+
+.password-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 40, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.password-modal {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+}
+
+.password-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.password-modal-heading h3 {
+  margin: 0 0 6px;
+  color: #000080;
+  font-size: 19px;
+}
+
+.password-modal-heading p {
+  margin: 0;
+  color: #85859f;
+  font-size: 12px;
+}
+
+.password-modal-close {
+  border: none;
+  background: transparent;
+  color: #85859f;
+  cursor: pointer;
+  padding: 3px;
+}
+
+.password-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.password-modal .user-profile-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.password-hint {
+  display: block;
+  margin-top: 5px;
+  color: #85859f;
+  font-size: 11px;
+}
+
+.password-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.password-modal-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
