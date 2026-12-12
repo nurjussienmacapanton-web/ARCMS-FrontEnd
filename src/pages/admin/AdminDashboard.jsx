@@ -23,10 +23,12 @@ import {
   History,
   GraduationCap,
   AlertTriangle,
+  FileCheck,
+  Clock,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "../../styles/AdminDashboard.css";
 
@@ -42,6 +44,119 @@ import InternalRating from "./InternalRating";
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  // NOTIFICATION STATES
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showAllNotifications, setShowAllNotifications] = useState(false);
+
+  const notificationRef = useRef(null);
+
+  const [notifications, setNotifications] = useState([
+  {
+    id: 1,
+    title: "New evidence submitted",
+    message: "A new accreditation evidence document is waiting for review.",
+    time: "5 minutes ago",
+    icon: FileCheck,
+    read: false,
+    targetPage: "Evidence Review",
+  },
+  {
+    id: 2,
+    title: "Account approval pending",
+    message: "A new user registration requires administrator approval.",
+    time: "30 minutes ago",
+    icon: UserCheck,
+    read: false,
+    targetPage: "Account Approval",
+  },
+  {
+    id: 3,
+    title: "Evidence revision requested",
+    message: "A document has been returned for revision.",
+    time: "2 hours ago",
+    icon: RefreshCw,
+    read: false,
+    targetPage: "Revisions",
+  },
+  {
+    id: 4,
+    title: "Review reminder",
+    message: "Some submitted documents are still awaiting review.",
+    time: "Yesterday",
+    icon: Clock,
+    read: true,
+    targetPage: "Evidence Review",
+  },
+  {
+    id: 5,
+    title: "Accreditation checklist updated",
+    message: "The program checklist has been updated.",
+    time: "2 days ago",
+    icon: ClipboardList,
+    read: true,
+    targetPage: "Accreditation Monitoring",
+  },
+]);
+
+  const unreadCount = notifications.filter(
+    (notification) => !notification.read
+  ).length;
+
+  // Close dropdown when clicking outside.
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target)
+      ) {
+        setShowNotifications(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
+  // Mark one notification as read.
+  const markNotificationAsRead = (id) => {
+    setNotifications((previous) =>
+      previous.map((notification) =>
+        notification.id === id
+          ? { ...notification, read: true }
+          : notification
+      )
+    );
+  };
+// Handle notification clicks.
+const handleNotificationClick = (notification) => {
+  // Mark notification as read.
+  markNotificationAsRead(notification.id);
+
+  // Navigate to the related page.
+  if (notification.targetPage) {
+    setActivePage(notification.targetPage);
+  }
+
+  // Close notification dropdown.
+  setShowNotifications(false);
+  setShowAllNotifications(false);
+
+  // Reset selected program and modal.
+  setSelectedProgram(null);
+  setShowPromotionConfirm(false);
+};
+  // Mark all notifications as read.
+  const markAllNotificationsAsRead = () => {
+    setNotifications((previous) =>
+      previous.map((notification) => ({
+        ...notification,
+        read: true,
+      }))
+    );
+  };
 
   const [activePage, setActivePage] = useState("Dashboard");
   const [selectedProgram, setSelectedProgram] = useState(null);
@@ -149,6 +264,7 @@ function AdminDashboard() {
   return (
     <div className="admin-dashboard">
 
+      
       {/* HEADER */}
       <header className="admin-header">
         <div className="admin-brand">
@@ -156,10 +272,9 @@ function AdminDashboard() {
 
           <div className="admin-brand-text">
             <h1>ARCMS</h1>
-
             <div>
               <strong>
-                Accreditation Readiness and Compliance
+                Accreditation Readiness Compliance
                 Monitoring System
               </strong>
               <span>OQAMS Administrative Workspace</span>
@@ -168,10 +283,108 @@ function AdminDashboard() {
         </div>
 
         <div className="admin-header-actions">
-          <button type="button" className="admin-notification">
-            <Bell size={20} />
-          </button>
+          {/* NOTIFICATIONS */}
+          <div
+            className="admin-notification-wrapper"
+            ref={notificationRef}
+          >
+            <button
+              type="button"
+              className="admin-notification"
+              aria-label={`Notifications, ${unreadCount} unread`}
+              aria-expanded={showNotifications}
+              onClick={() =>
+                setShowNotifications((previous) => !previous)
+              }
+            >
+              <Bell size={20} />
 
+              {unreadCount > 0 && (
+                <span className="admin-notification-badge">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </button>
+
+            {showNotifications && (
+              <div
+                className="notification-dropdown"
+                role="dialog"
+                aria-label="Notifications"
+              >
+                <div className="notification-dropdown-header">
+                  <h3>Notifications ({unreadCount})</h3>
+
+                  {unreadCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={markAllNotificationsAsRead}
+                    >
+                      Mark all as read
+                    </button>
+                  )}
+                </div>
+
+                <div className="notification-list">
+                  {(showAllNotifications
+                    ? notifications
+                    : notifications.slice(0, 3)
+                  ).length > 0 ? (
+                    (showAllNotifications
+                      ? notifications
+                      : notifications.slice(0, 3)
+                    ).map((notification) => {
+                      const NotificationIcon = notification.icon;
+
+                      return (
+                        <button
+                          type="button"
+                          key={notification.id}
+                          className={`notification-item ${
+                            !notification.read ? "unread" : ""
+                          }`}
+                         onClick={() => handleNotificationClick(notification)}
+                        >
+                          <div className="notification-item-icon">
+                            <NotificationIcon size={18} />
+                          </div>
+
+                          <div className="notification-item-content">
+                            <strong>{notification.title}</strong>
+                            <span>{notification.message}</span>
+                            <small>{notification.time}</small>
+                          </div>
+
+                          {!notification.read && (
+                            <span className="notification-unread-dot" />
+                          )}
+                        </button>
+                      );
+                    })
+                  ) : (
+                    <div className="notification-empty">
+                      No notifications available.
+                    </div>
+                  )}
+                </div>
+
+                <div className="notification-dropdown-footer">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowAllNotifications((previous) => !previous)
+                    }
+                  >
+                    {showAllNotifications
+                      ? "Show fewer notifications"
+                      : "View all notifications"}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ADMIN PROFILE */}
           <button
             type="button"
             className="admin-profile"
@@ -190,6 +403,7 @@ function AdminDashboard() {
             </span>
           </button>
 
+          {/* LOGOUT */}
           <button
             type="button"
             className="admin-logout"
@@ -200,6 +414,7 @@ function AdminDashboard() {
           </button>
         </div>
       </header>
+
 
       <div className="admin-body">
 
