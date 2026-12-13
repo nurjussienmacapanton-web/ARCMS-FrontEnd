@@ -21,6 +21,7 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isAdminLogin, setIsAdminLogin] = useState(false);
+  const [isAccreditorLogin, setIsAccreditorLogin] = useState(false);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -32,6 +33,11 @@ function Login() {
 
     if (isAdminLogin) {
       navigate("/admin/dashboard");
+      return;
+    }
+
+    if(isAccreditorLogin) {
+      navigate("/accreditor/dashboard");
       return;
     }
 
@@ -53,6 +59,14 @@ function Login() {
     setPassword("");
     setShowPassword(false);
   };
+
+  const handleAccreditorMode = () => {
+    setIsAdminLogin(false);  
+    setIsAccreditorLogin(true);
+    setUsername("");
+    setPassword("");
+    setShowPassword(false);
+    };
 
   return (
     <div className="login-page">
@@ -250,26 +264,37 @@ function Login() {
             </>
           )}
 
-          {!isAdminLogin && (
-            <button
-              type="button"
-              className="login-admin"
-              onClick={handleAdminMode}
-            >
-              <Lock size={14} />
-              Administrator sign in
-            </button>
-          )}
+ {!isAdminLogin && !isAccreditorLogin && (
+  <>
+    <button
+      type="button"
+      className="login-admin"
+      onClick={handleAdminMode}
+    >
+      <Lock size={14} />
+      Administrator sign in
+    </button>
 
-          {isAdminLogin && (
-            <button
-              type="button"
-              className="login-admin"
-              onClick={handleRegularMode}
-            >
-              Back to Regular Sign-in
-            </button>
-          )}
+    <button
+      type="button"
+      className="login-accreditor"
+      onClick={handleAccreditorMode}
+    >
+      <ShieldCheck size={14} />
+       Accreditor sign in
+    </button>
+  </>
+)}
+
+{(isAdminLogin || isAccreditorLogin) && (
+  <button
+    type="button"
+    className="login-admin"
+    onClick={handleRegularMode}
+  >
+    Back to Regular Sign-in
+  </button>
+)}
         </section>
       </main>
 

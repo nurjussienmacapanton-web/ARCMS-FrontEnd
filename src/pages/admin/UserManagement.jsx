@@ -1,5 +1,6 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo , useState } from "react";
+import { X } from "lucide-react";
 import "../../styles/UserManagement.css";
 
 function UserManagement() {
@@ -7,9 +8,23 @@ function UserManagement() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProgram, setSelectedProgram] = useState("All programs");
   const [selectedStatus, setSelectedStatus] = useState("All statuses");
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedPrograms, setSelectedPrograms] = useState([]);
 
   // Sample accounts for the frontend prototype
-  const users = [
+ 
+const [users, setUsers] = useState(() => {
+  const savedUsers = localStorage.getItem("arcmsUsers");
+
+  if (savedUsers) {
+    try {
+      return JSON.parse(savedUsers);
+    } catch (error) {
+      console.error("Unable to load saved users:", error);
+    }
+  }
+
+  return [
     {
       name: "Elena Santos",
       username: "oqams.esantos",
@@ -48,14 +63,14 @@ function UserManagement() {
     {
       name: "Angela Ramos",
       username: "a.ramos",
-      program: "BSIT",
+      programs: ["BSIT"],
       role: "AACCUP Accreditor",
       status: "Active",
     },
     {
       name: "Miguel Torres",
       username: "m.torres",
-      program: "BSHM",
+      programs: ["BSHM"],
       role: "AACCUP Accreditor",
       status: "Active",
     },
@@ -67,6 +82,11 @@ function UserManagement() {
       status: "Suspended",
     },
   ];
+});
+
+useEffect(() => {
+  localStorage.setItem("arcmsUsers", JSON.stringify(users));
+}, [users]);
 
   const accountRequests = [
     {
@@ -101,9 +121,15 @@ function UserManagement() {
         user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.username.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesProgram =
-        selectedProgram === "All programs" ||
-        user.program === selectedProgram;
+     const userPrograms =
+  user.role === "AACCUP Accreditor"
+    ? user.programs || []
+    : [user.program];
+
+const matchesProgram =
+  selectedProgram === "All programs" ||
+  userPrograms.includes(selectedProgram) ||
+  user.program === selectedProgram;
 
       const matchesStatus =
         selectedStatus === "All statuses" ||
@@ -118,9 +144,107 @@ function UserManagement() {
     selectedStatus,
   ]);
 
+  const openManageModal = (user) => {
+  if (user.role !== "AACCUP Accreditor") {
+    alert(`Manage account: ${user.name}`);
+    return;
+  }
+
+  setSelectedUser(user);
+  setSelectedPrograms(
+  user.programs || (user.program ? [user.program] : [])
+);
+};
+
+const toggleProgram = (program) => {
+  setSelectedPrograms((previous) =>
+    previous.includes(program)
+      ? previous.filter((item) => item !== program)
+      : [...previous, program]
+  );
+};
+
+const saveProgramAssignments = () => {
+  if (selectedPrograms.length === 0) {
+    alert("Please assign at least one program.");
+    return;
+  }
+
+  setUsers((previousUsers) =>
+    previousUsers.map((user) =>
+      user.username === selectedUser.username
+        ? { ...user, programs: selectedPrograms }
+        : user
+    )
+  );
+
+  setSelectedUser(null);
+  setSelectedPrograms([]);
+};
+
   return (
     <section className="user-management">
+{selectedUser && (
+  <div
+    className="accreditor-modal-overlay"
+    onClick={() => setSelectedUser(null)}
+  >
+    <div
+      className="accreditor-modal"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="accreditor-modal-header">
+        <div>
+          <h3>Manage Program Assignments</h3>
+          <p>Select programs this accreditor can access.</p>
+        </div>
 
+        <button
+          type="button"
+          onClick={() => setSelectedUser(null)}
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <div className="accreditor-user-info">
+        <strong>{selectedUser.name}</strong>
+        <span>{selectedUser.username}</span>
+      </div>
+
+      <div className="accreditor-program-list">
+        {["BSIT", "BSHM", "BSHRM", "BSMM"].map((program) => (
+          <label key={program} className="accreditor-program-option">
+            <input
+              type="checkbox"
+              checked={selectedPrograms.includes(program)}
+              onChange={() => toggleProgram(program)}
+            />
+            <span>{program}</span>
+          </label>
+        ))}
+      </div>
+
+      <p>{selectedPrograms.length} program(s) selected</p>
+
+      <div className="accreditor-modal-actions">
+        <button
+          type="button"
+          onClick={() => setSelectedUser(null)}
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          onClick={saveProgramAssignments}
+        >
+          Save Assignments
+        </button>
+      </div>
+    </div>
+  </div>
+)}
       {/* PAGE HEADING */}
       <div className="user-management-heading">
         <h2>User Management</h2>
@@ -230,7 +354,11 @@ function UserManagement() {
                     <small>{user.username}</small>
                   </td>
 
-                  <td>{user.program}</td>
+                  <td>
+                  {user.role === "AACCUP Accreditor"
+                   ? (user.programs || []).join(", ")
+                   : user.program}
+                  </td>
 
                   <td>{user.role}</td>
 
@@ -252,13 +380,11 @@ function UserManagement() {
                     <button
                       type="button"
                       className="user-manage-button"
-                      onClick={() =>
-                        alert(`Manage account: ${user.name}`)
-                      }
+                      onClick={() => openManageModal(user)}
                     >
                       {activeTab === "registered"
                         ? "Manage"
-                        : "Review"}{" "}
+                        : "Review"}
                       →
                     </button>
                   </td>
