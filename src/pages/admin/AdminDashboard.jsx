@@ -34,13 +34,14 @@ import "../../styles/AdminDashboard.css";
 
 import UserManagement from "./UserManagement";
 import AccountApproval from "./AccountApproval";
-import AccreditationChecklist from "./AccreditationChecklist";
+import AccreditationChecklist from "../accreditor/AccreditationChecklist";
 import Revisions from "./Revisions";
 import Reports from "./Reports";
 import ChecklistAdministration from "./ChecklistAdministration";
 import UserProfile from "./UserProfile";
 import EvidenceReview from "./EvidenceReview";
 import InternalRating from "./InternalRating";
+import PasswordResetRequests from "./PasswordResetRequests";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -186,6 +187,7 @@ const handleNotificationClick = (notification) => {
   { label: "Revisions", icon: RefreshCw },
   { label: "Reports", icon: ChartNoAxesColumn },
   { label: "Checklist Administration", icon: FileText },
+  { label: "Password Reset Requests", icon: KeyRound },
 ];
 
   const handleLogout = () => {
@@ -663,6 +665,8 @@ const handleNotificationClick = (notification) => {
               <Reports />
             ) : activePage === "Checklist Administration" ? (
               <ChecklistAdministration />
+            ) : activePage === "Password Reset Requests" ? (
+                <PasswordResetRequests />
             ) : activePage === "User Profile" ? (
               <UserProfile />
             ) : (

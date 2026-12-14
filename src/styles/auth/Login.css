@@ -524,3 +524,113 @@
     margin-top: 25px;
   }
 }
+
+
+/* =================================
+   FORGOT PASSWORD FLOATING MODAL
+================================= */
+
+.forgot-password-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 15, 40, 0.60);
+  backdrop-filter: blur(3px);
+}
+
+.forgot-password-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: #ffffff;
+  color: #25254b;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: forgotModalAppear 0.2s ease-out;
+}
+
+.forgot-password-modal h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+  color: #29266b;
+}
+
+.forgot-password-modal p {
+  margin-bottom: 20px;
+  color: #77778c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.forgot-password-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #77778c;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.forgot-password-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.forgot-password-modal label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.forgot-password-modal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dddded;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.forgot-password-modal input:focus {
+  border-color: #29266b;
+  box-shadow: 0 0 0 3px rgba(41, 38, 107, 0.10);
+}
+
+.forgot-password-modal form button {
+  padding: 12px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 7px;
+  background: #29266b;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot-password-modal form button:hover {
+  background: #201e56;
+}
+
+@keyframes forgotModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .forgot-password-modal {
+    padding: 24px 20px;
+  }
+}

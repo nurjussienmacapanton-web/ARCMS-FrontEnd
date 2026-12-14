@@ -4,6 +4,7 @@ import Login from "./pages/auth/Login";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AccreditorDashboard from "./pages/accreditor/AccreditorDashboard";
 import FacultyDashboard from "./pages/faculty/FacultyDashboard";
+import Register from "./pages/auth/Register";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Route path="/accreditor/dashboard" element={<AccreditorDashboard />} />
       <Route path="/faculty/dashboard" element={<FacultyDashboard />} />
       <Route path="*" element={<h1>404 - Page Not Found</h1>} />
+      <Route path="/register" element={<Register />} />
     </Routes>
   );
 }

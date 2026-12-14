@@ -28,7 +28,7 @@ import {
   Check,
   XCircle,
 } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 import "../../styles/AccreditorDashboard.css";
 
 const initialAreas = [
@@ -116,7 +116,7 @@ function AccreditorDashboard() {
   const [areaRatings, setAreaRatings] = useState({});
   const [evaluationRating, setEvaluationRating] = useState("");
   const [evaluationFeedback, setEvaluationFeedback] = useState("");
-
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState([
     {
       id: 1,
@@ -380,118 +380,116 @@ function AccreditorDashboard() {
           </div>
 
           <button
-            className="accreditor-logout-button"
-            onClick={() => alert("Logout functionality will be connected later.")}
-          >
-            <LogOut size={18} />
-            <span>Log Out</span>
-          </button>
-        </div>
+  className="accreditor-logout-button"
+  onClick={() => navigate("/login")}
+>
+  <LogOut size={18} />
+  <span>Log Out</span>
+</button>
+</div>
       </aside>
-
+      
+{sidebarOpen && (
+  <button
+    className="accreditor-sidebar-backdrop"
+    onClick={() => setSidebarOpen(false)}
+    aria-label="Close navigation menu"
+  />
+)}
       {/* MAIN CONTENT */}
       <main className="accreditor-main">
 
         {/* HEADER */}
-        <header className="accreditor-header">
-          <div className="accreditor-header-left">
-            <button
-              className="accreditor-menu-button"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-            >
-              <Menu size={22} />
-            </button>
+        
+<header className="accreditor-header">
+  <div className="accreditor-header-left">
+    <button
+      className="accreditor-menu-button"
+      onClick={() => setSidebarOpen(true)}
+      aria-label="Open navigation menu"
+    >
+      <Menu size={23} />
+    </button>
 
+    <h2>Accreditor Dashboard</h2>
+  </div>
+
+  <div className="accreditor-header-right">
+    <div className="accreditor-notification-wrapper">
+      <button
+        className="accreditor-notification-button"
+        onClick={() => setShowNotifications(!showNotifications)}
+        aria-label="Notifications"
+      >
+        <Bell size={21} />
+        {unreadCount > 0 && (
+          <span className="accreditor-notification-badge">
+            {unreadCount}
+          </span>
+        )}
+      </button>
+
+      {showNotifications && (
+        <div className="accreditor-notification-dropdown">
+          <div className="accreditor-notification-heading">
             <div>
-              <h2>Accreditor Dashboard</h2>
-              <p>Accreditation Readiness Compliance Monitoring System</p>
+              <h3>Notifications</h3>
+              <span>{unreadCount} unread</span>
             </div>
-          </div>
-
-          <div className="accreditor-header-right">
-            <div className="accreditor-notification-wrapper">
-              <button
-                className="accreditor-notification-button"
-                onClick={() =>
-                  setShowNotifications(!showNotifications)
-                }
-              >
-                <Bell size={21} />
-
-                {unreadCount > 0 && (
-                  <span className="accreditor-notification-badge">
-                    {unreadCount}
-                  </span>
-                )}
-              </button>
-
-              {showNotifications && (
-                <div className="accreditor-notification-dropdown">
-                  <div className="accreditor-notification-heading">
-                    <div>
-                      <h3>Notifications</h3>
-                      <span>{unreadCount} unread</span>
-                    </div>
-
-                    <button onClick={markAllNotificationsRead}>
-                      Mark all as read
-                    </button>
-                  </div>
-
-                  {notifications.length > 0 ? (
-                    <div className="accreditor-notification-list">
-                      {notifications.map((notification) => (
-                        <div
-                          key={notification.id}
-                          className={`accreditor-notification-item ${
-                            notification.read ? "read" : "unread"
-                          }`}
-                        >
-                          <button
-                            className="accreditor-notification-content"
-                            onClick={() =>
-                              markNotificationRead(notification.id)
-                            }
-                          >
-                            <strong>{notification.title}</strong>
-                            <p>{notification.message}</p>
-                            <span>{notification.time}</span>
-                          </button>
-
-                          <button
-                            className="accreditor-dismiss-notification"
-                            onClick={() =>
-                              dismissNotification(notification.id)
-                            }
-                            aria-label="Dismiss notification"
-                          >
-                            <X size={15} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="accreditor-empty-notifications">
-                      <Bell size={25} />
-                      <p>No notifications available.</p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <button
-              className="accreditor-header-profile"
-              onClick={() => handleNavigation("Profile")}
-            >
-              <div className="accreditor-user-avatar">
-                {profile.name.charAt(0).toUpperCase()}
-              </div>
-
-              <span>{profile.name}</span>
+            <button onClick={markAllNotificationsRead}>
+              Mark all as read
             </button>
           </div>
-        </header>
+
+          {notifications.length > 0 ? (
+            <div className="accreditor-notification-list">
+              {notifications.map((notification) => (
+                <div
+                  key={notification.id}
+                  className={`accreditor-notification-item ${
+                    notification.read ? "read" : "unread"
+                  }`}
+                >
+                  <button
+                    className="accreditor-notification-content"
+                    onClick={() => markNotificationRead(notification.id)}
+                  >
+                    <strong>{notification.title}</strong>
+                    <p>{notification.message}</p>
+                    <span>{notification.time}</span>
+                  </button>
+
+                  <button
+                    className="accreditor-dismiss-notification"
+                    onClick={() => dismissNotification(notification.id)}
+                    aria-label="Dismiss notification"
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="accreditor-empty-notifications">
+              <Bell size={25} />
+              <p>No notifications available.</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+
+    <button
+      className="accreditor-header-profile"
+      onClick={() => handleNavigation("Profile")}
+    >
+      <div className="accreditor-user-avatar">
+        {profile.name.charAt(0).toUpperCase()}
+      </div>
+      <span>{profile.name}</span>
+    </button>
+  </div>
+</header>
 
         {/* PAGE CONTENT */}
         <div className="accreditor-content">

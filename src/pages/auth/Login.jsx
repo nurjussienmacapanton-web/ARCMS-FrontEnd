@@ -20,9 +20,15 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
   const [isAdminLogin, setIsAdminLogin] = useState(false);
   const [isAccreditorLogin, setIsAccreditorLogin] = useState(false);
+  const [showResetApproved, setShowResetApproved] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
 
+const [newPassword, setNewPassword] = useState("");
+const [confirmPassword, setConfirmPassword] = useState("");
   const handleLogin = (event) => {
     event.preventDefault();
 
@@ -41,9 +47,8 @@ function Login() {
       return;
     }
 
-    toast("Login is currently a frontend prototype.", {
-      icon: "ℹ️",
-    });
+    
+    navigate("/faculty/dashboard");
   };
 
   const handleAdminMode = () => {
@@ -54,11 +59,12 @@ function Login() {
   };
 
   const handleRegularMode = () => {
-    setIsAdminLogin(false);
-    setUsername("");
-    setPassword("");
-    setShowPassword(false);
-  };
+  setIsAdminLogin(false);
+  setIsAccreditorLogin(false);
+  setUsername("");
+  setPassword("");
+  setShowPassword(false);
+};
 
   const handleAccreditorMode = () => {
     setIsAdminLogin(false);  
@@ -220,15 +226,11 @@ function Login() {
               </span>
 
               <button
-                type="button"
-                onClick={() =>
-                  toast(
-                    "Please contact OQAMS personnel for password assistance."
-                  )
-                }
-              >
-                Forgot password?
-              </button>
+  type="button"
+  onClick={() => setShowForgotPassword(true)}
+>
+  Forgot password?
+</button>
             </div>
 
             <button type="submit" className="login-submit">
@@ -242,17 +244,13 @@ function Login() {
           {!isAdminLogin && (
             <>
               <div className="login-register">
-                <button
-                  type="button"
-                  onClick={() =>
-                    toast(
-                      "Please contact OQAMS personnel for account registration."
-                    )
-                  }
-                >
-                  New to ARCMS? Create an account
-                </button>
-              </div>
+  <button
+    type="button"
+    onClick={() => navigate("/register")}
+  >
+    New to ARCMS? Create an account
+  </button>
+</div>
 
               <div className="login-account-notice">
                 <strong>OQAMS-managed workspace</strong>
@@ -296,8 +294,167 @@ function Login() {
   </button>
 )}
         </section>
-      </main>
 
+{showForgotPassword && (
+  <div className="forgot-password-overlay">
+    <div className="forgot-password-modal">
+      <button
+        type="button"
+        className="forgot-password-close"
+        onClick={() => setShowForgotPassword(false)}
+      >
+        ×
+      </button>
+
+      <h2>Forgot Password?</h2>
+
+      <p>
+        Enter your institutional email address to request
+        password reset assistance from OQAMS.
+      </p>
+
+      
+<form
+  onSubmit={(event) => {
+    event.preventDefault();
+
+    const newRequest = {
+      id: Date.now(),
+      email: resetEmail,
+      date: new Date().toLocaleString(),
+      status: "Approved",
+    };
+
+    const existingRequests = JSON.parse(
+      localStorage.getItem("arcmsPasswordResetRequests") || "[]"
+    );
+
+    existingRequests.push(newRequest);
+
+    localStorage.setItem(
+      "arcmsPasswordResetRequests",
+      JSON.stringify(existingRequests)
+    );
+
+    setResetEmail("");
+    setShowForgotPassword(false);
+    setShowResetApproved(true);
+  }}
+>
+  <label htmlFor="resetEmail">Institutional Email</label>
+
+  <input
+    id="resetEmail"
+    type="email"
+    placeholder="name@msunaawan.edu.ph"
+    value={resetEmail}
+    onChange={(event) => setResetEmail(event.target.value)}
+    required
+  />
+
+  <button type="submit">
+    Send Reset Request
+  </button>
+</form>
+
+</div>
+</div>
+)}
+
+      </main>
+{/* Password Reset Approval Popup */}
+{showResetApproved && (
+  <div className="forgot-password-overlay">
+    <div className="forgot-password-modal">
+      <h2>Password Reset Approved!</h2>
+
+      <p>
+        Your password reset request has been approved.
+        You may now create a new password.
+      </p>
+
+      <button
+        type="button"
+        className="login-submit"
+        onClick={() => {
+          setShowResetApproved(false);
+          setShowChangePassword(true);
+        }}
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+)}
+
+{/* Change Password Screen */}
+{showChangePassword && (
+  <div className="forgot-password-overlay">
+    <div className="forgot-password-modal">
+      <button
+        type="button"
+        className="forgot-password-close"
+        onClick={() => setShowChangePassword(false)}
+      >
+        ×
+      </button>
+
+      <h2>Change Password</h2>
+
+      <p>Enter your new password below.</p>
+
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+
+          if (newPassword.length < 8) {
+            toast.error("Password must contain at least 8 characters.");
+            return;
+          }
+
+          if (newPassword !== confirmPassword) {
+            toast.error("Passwords do not match.");
+            return;
+          }
+
+          setShowChangePassword(false);
+          setNewPassword("");
+          setConfirmPassword("");
+
+          toast.success("Password changed successfully! (Demo only)");
+        }}
+      >
+        <label htmlFor="newPassword">New Password</label>
+
+        <input
+          id="newPassword"
+          type="password"
+          placeholder="Enter new password"
+          value={newPassword}
+          onChange={(event) => setNewPassword(event.target.value)}
+          required
+          minLength={8}
+        />
+
+        <label htmlFor="confirmPassword">Confirm Password</label>
+
+        <input
+          id="confirmPassword"
+          type="password"
+          placeholder="Confirm new password"
+          value={confirmPassword}
+          onChange={(event) => setConfirmPassword(event.target.value)}
+          required
+          minLength={8}
+        />
+
+        <button type="submit">
+          Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+)}
       <footer className="login-footer">
         <div className="footer-left">
           <strong>Mindanao State University at Naawan</strong>

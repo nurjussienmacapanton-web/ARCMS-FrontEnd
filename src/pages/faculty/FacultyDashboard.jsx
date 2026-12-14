@@ -87,7 +87,7 @@ function Icon({ name, size = 18 }) {
 
 export default function FacultyDashboard() {
   const [activePage, setActivePage] = useState("Dashboard");
-
+  const [showProfile, setShowProfile] = useState(false);
   const handleLogout = () => {
     window.location.assign("/login");
   };
@@ -122,14 +122,69 @@ export default function FacultyDashboard() {
             <span>3</span>
           </button>
 
-          <div className="faculty-account">
-            <Icon name="user" size={20} />
-            <div>
-              <strong>CBIT Faculty</strong>
-            </div>
-          </div>
+          
+<div className="faculty-profile-container">
+  <button
+    type="button"
+    className="faculty-account"
+    onClick={() => setShowProfile(!showProfile)}
+    aria-expanded={showProfile}
+  >
+    <Icon name="user" size={20} />
+    <div>
+      <strong>CBIT Faculty</strong>
+      <small>Faculty Member</small>
+    </div>
+  </button>
 
-          <button
+  {showProfile && (
+    <div className="faculty-profile-dropdown">
+      <div className="faculty-profile-heading">
+        <div className="faculty-profile-avatar">JD</div>
+        <div>
+          <strong>Juan Dela Cruz</strong>
+          <span>CBIT Faculty Member</span>
+        </div>
+      </div>
+
+      <div className="faculty-profile-details">
+        <div>
+          <span>Employee ID</span>
+          <strong>CBIT-2026-001</strong>
+        </div>
+        <div>
+          <span>Department</span>
+          <strong>Information Technology</strong>
+        </div>
+        <div>
+          <span>Program</span>
+          <strong>BSIT</strong>
+        </div>
+        <div>
+          <span>Institution</span>
+          <strong>MSU–Naawan</strong>
+        </div>
+        <div>
+          <span>Account Role</span>
+          <strong>Faculty</strong>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="faculty-profile-view"
+        onClick={() => {
+          setShowProfile(false);
+          setActivePage("My Profile");
+        }}
+      >
+        <Icon name="user" size={16} />
+        View Profile
+      </button>
+    </div>
+  )}
+</div>
+            <button
             type="button"
             className="faculty-logout"
             onClick={handleLogout}
