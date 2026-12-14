@@ -1,0 +1,186 @@
+
+.faculty-checklist-page {
+  width: 100%;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.checklist-header {
+  margin-bottom: 24px;
+}
+
+.checklist-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.checklist-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.checklist-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.checklist-summary-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.checklist-summary-card span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.checklist-summary-card h2 {
+  margin: 10px 0 0;
+  font-size: 28px;
+}
+
+.checklist-content {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.checklist-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.checklist-toolbar input,
+.checklist-toolbar select {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+}
+
+.checklist-toolbar input {
+  flex: 1;
+}
+
+.checklist-toolbar select {
+  min-width: 150px;
+}
+
+.checklist-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.checklist-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.checklist-table th {
+  padding: 13px 12px;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.checklist-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+  font-size: 13px;
+}
+
+.checklist-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.checklist-available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.checklist-missing {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.checklist-revision {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.checklist-reuse-button {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checklist-reuse-button:hover {
+  background: #1e40af;
+}
+
+.checklist-no-action {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.checklist-empty {
+  padding: 30px !important;
+  color: #6b7280 !important;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .checklist-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .checklist-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .checklist-toolbar input {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .faculty-checklist-page {
+    padding: 16px;
+  }
+
+  .checklist-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist-content {
+    padding: 14px;
+  }
+
+  .checklist-toolbar select {
+    flex: 1;
+  }
+}

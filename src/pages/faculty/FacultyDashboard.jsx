@@ -4,6 +4,7 @@ import "../../styles/FacultyDashboard.css";
 import FacultyEvidenceUpload from "./FacultyEvidenceUpload";
 import FacultyEvidenceLibrary from "./FacultyEvidenceLibrary";
 import FacultyRevisions from "./FacultyRevisions";
+import FacultyChecklist from "./FacultyChecklist";
 
 const menuItems = [
   { name: "Dashboard", icon: "dashboard" },
@@ -320,13 +321,16 @@ export default function FacultyDashboard() {
                 demonstration data and are not actual accreditation results.
               </p>
             </>
-                  ) : activePage === "Upload & Capture" ? (
+          ) : activePage === "Checklist & Reuse" ? (
+            <FacultyChecklist /> 
+          ) : activePage === "Upload & Capture" ? (
             <FacultyEvidenceUpload />
           ) : activePage === "Area Compilation" ? (
             <FacultyEvidenceLibrary />
           ) : activePage === "Revisions" ? (
             <FacultyRevisions />
-          ) : (
+          
+          ) : ( 
             <div className="faculty-page-heading">
               <div>
                 <h2>{activePage}</h2>
