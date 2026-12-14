@@ -603,7 +603,7 @@
   box-shadow: 0 0 0 3px rgba(41, 38, 107, 0.10);
 }
 
-.forgot-password-modal form button {
+.forgot-password-modal form button[type="submit"] {
   padding: 12px;
   margin-top: 5px;
   border: none;
@@ -614,8 +614,35 @@
   cursor: pointer;
 }
 
-.forgot-password-modal form button:hover {
+.forgot-password-modal form button[type="submit"]:hover {
   background: #201e56;
+}
+
+.modal-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.modal-password-wrapper input {
+  padding-right: 42px;
+}
+
+.modal-password-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #77778c;
+  cursor: pointer;
+}
+
+.modal-password-toggle:hover {
+  color: #29266b;
 }
 
 @keyframes forgotModalAppear {

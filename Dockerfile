@@ -1,5 +1,5 @@
 
-# Stage 1: Build the React application
+# Stage 1: Build the Vue application
 FROM node:26.9-alpine AS build
 
 WORKDIR /app

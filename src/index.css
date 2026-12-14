@@ -20,7 +20,7 @@
 /* Page settings */
 html,
 body,
-#root {
+#app {
   width: 100%;
   min-height: 100%;
 }

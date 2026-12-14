@@ -1348,15 +1348,17 @@
 }
 
 .faculty-profile-avatar {
-  width: 45px;
-  height: 45px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: #ecebfa;
   color: #29266b;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 18px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .faculty-profile-heading div:last-child {

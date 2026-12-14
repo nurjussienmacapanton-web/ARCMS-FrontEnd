@@ -1039,13 +1039,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 75px;
-  height: 75px;
+  width: 92px;
+  height: 92px;
   flex-shrink: 0;
   border-radius: 50%;
   background: #eeedfb;
   color: #000080;
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 700;
 }
 
@@ -1136,6 +1136,113 @@
 
 .accreditor-profile-actions .accreditor-back-button {
   margin-bottom: 0;
+}
+
+.accreditor-security-card {
+  margin-top: 22px;
+  padding: 25px;
+  border: 1px solid #e5e5ef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.accreditor-security-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.accreditor-security-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #eeedfb;
+  color: #000080;
+}
+
+.accreditor-security-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.accreditor-security-info strong {
+  display: block;
+  color: #252545;
+  font-size: 13px;
+}
+
+.accreditor-security-info p {
+  margin: 5px 0 0;
+  color: #85859f;
+  font-size: 12px;
+}
+
+.accreditor-change-password-btn {
+  padding: 10px 15px;
+  border: 1px solid #000080;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #000080;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accreditor-change-password-btn:hover {
+  background: #eeedfb;
+}
+
+.accreditor-password-modal {
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.2);
+}
+
+.accreditor-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.accreditor-password-hint {
+  color: #85859f;
+  font-size: 11px;
+}
+
+.accreditor-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.accreditor-password-wrapper input {
+  padding-right: 42px;
+}
+
+.accreditor-password-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #77778f;
+  cursor: pointer;
+}
+
+.accreditor-password-toggle:hover {
+  color: #000080;
 }
 
 /* =========================================

@@ -63,7 +63,7 @@
   box-shadow: 0 0 0 3px rgba(36, 91, 145, 0.1);
 }
 
-.register-card form button {
+.register-card form button[type="submit"] {
   margin-top: 18px;
   padding: 13px;
   border: none;
@@ -75,8 +75,35 @@
   cursor: pointer;
 }
 
-.register-card form button:hover {
+.register-card form button[type="submit"]:hover {
   background: #245b91;
+}
+
+.register-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.register-password-wrapper input {
+  padding-right: 44px;
+}
+
+.register-password-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.register-password-toggle:hover {
+  color: #163b65;
 }
 
 .register-back {

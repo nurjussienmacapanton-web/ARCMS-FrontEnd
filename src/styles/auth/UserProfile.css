@@ -37,12 +37,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 75px;
-  height: 75px;
+  width: 92px;
+  height: 92px;
   flex-shrink: 0;
   border-radius: 50%;
   background: #f0f0fa;
   color: #000080;
+  font-size: 32px;
+  font-weight: 700;
 }
 
 .user-profile-basic-info {
@@ -351,6 +353,33 @@
 .password-modal .user-profile-field input {
   width: 100%;
   box-sizing: border-box;
+}
+
+.profile-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-password-wrapper input {
+  padding-right: 40px;
+}
+
+.profile-password-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #777b8b;
+  cursor: pointer;
+}
+
+.profile-password-toggle:hover {
+  color: #000080;
 }
 
 .password-hint {
