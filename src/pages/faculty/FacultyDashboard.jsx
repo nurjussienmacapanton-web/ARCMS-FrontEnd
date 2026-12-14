@@ -5,6 +5,7 @@ import FacultyEvidenceUpload from "./FacultyEvidenceUpload";
 import FacultyEvidenceLibrary from "./FacultyEvidenceLibrary";
 import FacultyRevisions from "./FacultyRevisions";
 import FacultyChecklist from "./FacultyChecklist";
+import FacultyRatingSheet from "./FacultyRatingSheet";
 
 const menuItems = [
   { name: "Dashboard", icon: "dashboard" },
@@ -329,7 +330,8 @@ export default function FacultyDashboard() {
             <FacultyEvidenceLibrary />
           ) : activePage === "Revisions" ? (
             <FacultyRevisions />
-          
+          ) : activePage === "Rating Sheet" ? (
+            <FacultyRatingSheet />
           ) : ( 
             <div className="faculty-page-heading">
               <div>
