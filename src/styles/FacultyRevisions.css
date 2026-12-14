@@ -1,0 +1,259 @@
+
+.revisions-page {
+  width: 100%;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.revisions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.revisions-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.revisions-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.revisions-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.revision-summary-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.revision-summary-card span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.revision-summary-card h2 {
+  margin: 10px 0 0;
+  font-size: 28px;
+}
+
+.revisions-content {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.revisions-content > h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.revisions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.revision-card {
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+}
+
+.revision-card-top,
+.revision-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.revision-card-top h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.revision-card-top p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.revision-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-revision {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-resubmitted {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.revision-feedback {
+  margin: 18px 0;
+  padding: 14px;
+  background: #f9fafb;
+  border-left: 3px solid #d97706;
+  border-radius: 5px;
+}
+
+.revision-feedback strong,
+.revision-detail-feedback strong {
+  font-size: 13px;
+}
+
+.revision-feedback p,
+.revision-detail-feedback p {
+  margin: 7px 0 0;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.revision-card-bottom span {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.revision-card-bottom button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.revision-card-bottom button:hover {
+  background: #1e40af;
+}
+
+.revisions-empty {
+  padding: 30px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.revision-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.revision-modal {
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.revision-modal h2 {
+  margin: 0 0 22px;
+  font-size: 20px;
+}
+
+.revision-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.revision-detail-row strong {
+  color: #374151;
+}
+
+.revision-detail-row span {
+  color: #6b7280;
+  text-align: right;
+}
+
+.revision-detail-feedback {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 7px;
+}
+
+.revision-complete-button,
+.revision-close-button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.revision-complete-button {
+  margin-bottom: 10px;
+  background: #16a34a;
+  color: #fff;
+}
+
+.revision-complete-button:hover {
+  background: #15803d;
+}
+
+.revision-close-button {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.revision-close-button:hover {
+  background: #d1d5db;
+}
+
+@media (max-width: 768px) {
+  .revisions-page {
+    padding: 16px;
+  }
+
+  .revisions-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .revision-card-top,
+  .revision-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .revision-detail-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .revision-detail-row span {
+    text-align: left;
+  }
+}

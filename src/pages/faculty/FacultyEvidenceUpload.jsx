@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from "react";
-import api from "../../services/api";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
 
@@ -102,57 +101,71 @@ export default function FacultyEvidenceUpload() {
     }
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setMessage(null);
+  
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  setMessage(null);
 
-    if (!file) {
-      setMessage({
-        type: "error",
-        text: "Please select an evidence file first.",
-      });
-      return;
-    }
+  if (!file) {
+    setMessage({
+      type: "error",
+      text: "Please select an evidence file first.",
+    });
+    return;
+  }
 
-    if (!title.trim() || !indicator.trim()) {
-      setMessage({
-        type: "error",
-        text: "Document title and area/indicator are required.",
-      });
-      return;
-    }
+  if (!title.trim() || !indicator.trim()) {
+    setMessage({
+      type: "error",
+      text: "Document title and area/indicator are required.",
+    });
+    return;
+  }
 
-    const formData = new FormData();
+  try {
+    setLoading(true);
 
-    formData.append("file", file);
-    formData.append("title", title.trim());
-    formData.append("indicator", indicator.trim());
-    formData.append("validUntil", validUntil);
+    const uploadedRecord = {
+      id: Date.now(),
+      title: title.trim(),
+      filename: file.name,
+      area: indicator.includes("·")
+        ? indicator.split("·")[0].trim()
+        : "Unassigned Area",
+      indicator: indicator.trim(),
+      type: file.name.split(".").pop().toUpperCase(),
+      date: new Date().toISOString().slice(0, 10),
+      status: "Submitted",
+      description: "Evidence uploaded by CBIT faculty.",
+    };
 
-    try {
-      setLoading(true);
+    const existingRecords = JSON.parse(
+      localStorage.getItem("arcmsFacultyEvidence") || "[]"
+    );
 
-      await api.post("/faculty/evidence", formData);
+    localStorage.setItem(
+      "arcmsFacultyEvidence",
+      JSON.stringify([...existingRecords, uploadedRecord])
+    );
 
-      setMessage({
-        type: "success",
-        text: "Evidence uploaded successfully.",
-      });
+    resetForm();
 
-      resetForm();
-    } catch (error) {
-      console.error("Evidence upload failed:", error);
+    setMessage({
+      type: "success",
+      text: "Evidence uploaded successfully to your Evidence Library!",
+    });
+  } catch (error) {
+    console.error("Evidence upload failed:", error);
 
-      setMessage({
-        type: "error",
-        text:
-          error.response?.data?.message ||
-          "Upload failed. Please check your backend connection and try again.",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+    setMessage({
+      type: "error",
+      text: "Unable to save evidence details. Please try again.",
+    });
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="evidence-upload-page">

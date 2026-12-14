@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "../../styles/FacultyDashboard.css";
 import FacultyEvidenceUpload from "./FacultyEvidenceUpload";
+import FacultyEvidenceLibrary from "./FacultyEvidenceLibrary";
+import FacultyRevisions from "./FacultyRevisions";
 
 const menuItems = [
   { name: "Dashboard", icon: "dashboard" },
@@ -318,8 +320,12 @@ export default function FacultyDashboard() {
                 demonstration data and are not actual accreditation results.
               </p>
             </>
-          ) : activePage === "Upload & Capture" ? (
+                  ) : activePage === "Upload & Capture" ? (
             <FacultyEvidenceUpload />
+          ) : activePage === "Area Compilation" ? (
+            <FacultyEvidenceLibrary />
+          ) : activePage === "Revisions" ? (
+            <FacultyRevisions />
           ) : (
             <div className="faculty-page-heading">
               <div>
