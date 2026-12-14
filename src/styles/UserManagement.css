@@ -316,3 +316,171 @@
     padding: 3px 0;
   }
 }
+
+
+/* =====================================
+   ACCREDITOR PROGRAM ASSIGNMENT MODAL
+===================================== */
+
+.accreditor-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 20, 55, 0.55);
+}
+
+.accreditor-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  color: #25236b;
+}
+
+.accreditor-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.accreditor-modal-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #25236b;
+}
+
+.accreditor-modal-header p {
+  margin: 0;
+  color: #85859f;
+  font-size: 12px;
+}
+
+.accreditor-modal-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: #f0effb;
+  color: #25236b;
+  cursor: pointer;
+}
+
+.accreditor-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px;
+  margin-bottom: 18px;
+  background: #f7f7fc;
+  border-radius: 8px;
+}
+
+.accreditor-user-info strong {
+  font-size: 13px;
+}
+
+.accreditor-user-info span {
+  color: #85859f;
+  font-size: 11px;
+}
+
+.accreditor-program-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.accreditor-program-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #e3e3ef;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.accreditor-program-option:hover {
+  background: #f5f4ff;
+  border-color: #25236b;
+}
+
+.accreditor-program-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #25236b;
+  cursor: pointer;
+}
+
+.accreditor-program-option span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.accreditor-modal > p {
+  color: #85859f;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.accreditor-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #e8e8f1;
+}
+
+.accreditor-modal-actions button {
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accreditor-modal-actions button:first-child {
+  background: #ffffff;
+  border: 1px solid #dedeea;
+  color: #555575;
+}
+
+.accreditor-modal-actions button:last-child {
+  background: #25236b;
+  border: 1px solid #25236b;
+  color: #ffffff;
+}
+
+.accreditor-modal-actions button:last-child:hover {
+  background: #39368e;
+}
+
+@media (max-width: 480px) {
+  .accreditor-modal {
+    padding: 18px;
+  }
+
+  .accreditor-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .accreditor-modal-actions button {
+    width: 100%;
+  }
+}
