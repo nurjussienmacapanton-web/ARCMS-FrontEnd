@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Upload,
   FileText,
@@ -144,12 +144,6 @@ function AccreditationChecklist({
 
   const [checklistItems, setChecklistItems] =
     useState(initialIndicators);
-
-  // Update when dashboard sends a new program or filter.
-  useEffect(() => {
-    setSelectedProgram(initialProgram);
-    setShowIncompleteOnly(initialIncompleteOnly);
-  }, [initialProgram, initialIncompleteOnly]);
 
   const programs = ["BSIT", "BSHM", "BSHRM", "BSMM"];
 

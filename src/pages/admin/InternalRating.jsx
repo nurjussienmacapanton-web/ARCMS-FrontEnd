@@ -1,10 +1,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   ClipboardList,
-  Star,
 } from "lucide-react";
 import "../../styles/InternalRating.css";
 
