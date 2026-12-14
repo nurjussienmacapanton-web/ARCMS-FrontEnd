@@ -23,22 +23,21 @@ function Login() {
   const [isAdminLogin, setIsAdminLogin] = useState(false);
 
   const handleLogin = (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!username.trim() || !password.trim()) {
-      toast.error("Please enter your username and password.");
-      return;
-    }
+  if (!username.trim() || !password.trim()) {
+    toast.error("Please enter your username and password.");
+    return;
+  }
 
-    if (isAdminLogin) {
-      navigate("/admin/dashboard");
-      return;
-    }
+  if (isAdminLogin) {
+    navigate("/admin/dashboard");
+    return;
+  }
 
-    toast("Login is currently a frontend prototype.", {
-      icon: "ℹ️",
-    });
-  };
+  // Regular sign-in goes to the Faculty Dashboard
+  navigate("/faculty/dashboard");
+};
 
   const handleAdminMode = () => {
     setIsAdminLogin(true);
