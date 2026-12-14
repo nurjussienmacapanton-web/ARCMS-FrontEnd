@@ -1,6 +1,6 @@
 
 import { useMemo, useState } from "react";
-import "../../styles/FacultyRatingSheet.css";
+import "../../styles/faculty/FacultyRatingSheet.css";
 
 const sampleRatings = [
   {

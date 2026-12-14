@@ -30,7 +30,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 
-import "../../styles/AdminDashboard.css";
+import "../../styles/admin/AdminDashboard.css";
 
 import UserManagement from "./UserManagement";
 import AccountApproval from "./AccountApproval";

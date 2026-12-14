@@ -10,7 +10,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 
-import "../../styles/EvidenceReview.css";
+import "../../styles/admin/EvidenceReview.css";
 
 function EvidenceReview() {
   // Sample records based on the existing Accreditation Checklist.

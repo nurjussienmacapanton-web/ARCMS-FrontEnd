@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
-import "../../styles/AccountApproval.css";
+import "../../styles/admin/AccountApproval.css";
 
 function AccountApproval() {
   const [activeTab, setActiveTab] = useState("Pending");

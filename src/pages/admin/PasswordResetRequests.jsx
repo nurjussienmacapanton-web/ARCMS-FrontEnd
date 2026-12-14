@@ -8,7 +8,7 @@ import {
   Mail,
 } from "lucide-react";
 
-import "../../styles/PasswordResetRequests.css";
+import "../../styles/auth/PasswordResetRequests.css";
 
 function PasswordResetRequests() {
   const [requests, setRequests] = useState([]);

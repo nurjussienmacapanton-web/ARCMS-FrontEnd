@@ -8,7 +8,7 @@ import {
   Download,
   Eye,
 } from "lucide-react";
-import "../../styles/Reports.css";
+import "../../styles/admin/Reports.css";
 
 function Reports() {
   const [selectedProgram, setSelectedProgram] = useState("All Programs");

@@ -7,7 +7,7 @@ import {
   Trash2,
   ClipboardList,
 } from "lucide-react";
-import "../../styles/ChecklistAdministration.css";
+import "../../styles/admin/ChecklistAdministration.css";
 
 function ChecklistAdministration() {
   const [selectedProgram, setSelectedProgram] = useState("BSIT");

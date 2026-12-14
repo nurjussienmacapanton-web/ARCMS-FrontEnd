@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import "../../styles/UserProfile.css";
+import "../../styles/auth/UserProfile.css";
 
 function UserProfile() {
   const [isEditing, setIsEditing] = useState(false);

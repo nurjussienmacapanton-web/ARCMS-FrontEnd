@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo , useState } from "react";
 import { X } from "lucide-react";
-import "../../styles/UserManagement.css";
+import "../../styles/admin/UserManagement.css";
 
 function UserManagement() {
   const [activeTab, setActiveTab] = useState("registered");

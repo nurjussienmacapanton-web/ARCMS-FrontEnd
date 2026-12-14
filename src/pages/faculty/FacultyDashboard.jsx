@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import "../../styles/FacultyDashboard.css";
+import "../../styles/faculty/FacultyDashboard.css";
 import FacultyEvidenceUpload from "./FacultyEvidenceUpload";
 import FacultyEvidenceLibrary from "./FacultyEvidenceLibrary";
 import FacultyRevisions from "./FacultyRevisions";

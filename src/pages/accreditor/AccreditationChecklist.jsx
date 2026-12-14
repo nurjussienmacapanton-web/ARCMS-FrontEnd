@@ -9,7 +9,7 @@ import {
   Filter,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
-import "../../styles/AccreditationChecklist.css";
+import "../../styles/accreditor/AccreditationChecklist.css";
 
 const initialIndicators = [
   {

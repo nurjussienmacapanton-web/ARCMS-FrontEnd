@@ -29,7 +29,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import "../../styles/AccreditorDashboard.css";
+import "../../styles/accreditor/AccreditorDashboard.css";
 
 const initialAreas = [
   { id: 1, name: "Area I", title: "Vision, Mission, Goals and Objectives" },

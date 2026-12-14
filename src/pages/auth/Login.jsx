@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
-import "../../styles/Login.css";
+import "../../styles/auth/Login.css";
 
 function Login() {
   const navigate = useNavigate();

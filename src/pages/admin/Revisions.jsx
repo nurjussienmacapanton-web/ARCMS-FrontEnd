@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Eye, MessageSquare, Clock, CheckCircle, AlertCircle, Search, X } from "lucide-react";
-import "../../styles/Revisions.css";
+import "../../styles/admin/Revisions.css";
 
 const sampleRevisions = [
   {

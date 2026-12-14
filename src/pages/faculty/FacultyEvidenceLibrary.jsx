@@ -1,6 +1,6 @@
 
 import { useMemo, useState } from "react";
-import "../../styles/FacultyEvidenceLibrary.css";
+import "../../styles/faculty/FacultyEvidenceLibrary.css";
 
 const STORAGE_KEY = "arcmsFacultyEvidence";
 

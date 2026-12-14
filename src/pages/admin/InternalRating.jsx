@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import {
   ClipboardList,
 } from "lucide-react";
-import "../../styles/InternalRating.css";
+import "../../styles/admin/InternalRating.css";
 
 const programs = ["BSIT", "BSHM", "BSHRM", "BSMM"];
 

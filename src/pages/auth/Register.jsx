@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
-import "../../styles/Register.css";
+import "../../styles/auth/Register.css";
 
 function Register() {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import "../../styles/FacultyRevisions.css";
+import "../../styles/faculty/FacultyRevisions.css";
 
 const sampleRevisions = [
   {
