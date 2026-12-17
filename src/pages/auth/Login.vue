@@ -147,7 +147,7 @@ const handleChangePasswordSubmit = async () => {
         </span>
 
         <h1>
-          ARCMS: An Accreditation Readiness and Compliance
+          ARCMS: An Accreditation Readiness Compliance
           Monitoring System
         </h1>
 
