@@ -9,6 +9,7 @@ import FacultyEvidenceLibrary from './FacultyEvidenceLibrary.vue'
 import FacultyRevisions from './FacultyRevisions.vue'
 import FacultyChecklist from './FacultyChecklist.vue'
 import FacultyProfile from './FacultyProfile.vue'
+import FacultyRatingSheet from './FacultyRatingSheet.vue'
 
 const router = useRouter()
 
@@ -339,6 +340,7 @@ const handleLogout = () => {
         <FacultyEvidenceUpload v-else-if="activePage === 'Upload & Capture'" />
         <FacultyEvidenceLibrary v-else-if="activePage === 'Area Compilation'" />
         <FacultyRevisions v-else-if="activePage === 'Revisions'" />
+        <FacultyRatingSheet v-else-if="activePage === 'Rating Sheet'" />
         <FacultyProfile
           v-else-if="activePage === 'My Profile'"
           @profile-updated="handleProfileUpdated"
