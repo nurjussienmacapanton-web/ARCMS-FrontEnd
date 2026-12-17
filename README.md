@@ -1,5 +1,7 @@
 # ARCMS – Accreditation Readiness and Compliance Monitoring System
 
+[![Frontend CI](https://github.com/nurjussienmacapanton-web/arcms-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/nurjussienmacapanton-web/arcms-frontend/actions/workflows/ci.yml)
+
 A web-based Accreditation Readiness and Compliance Monitoring System for the **College of Business and Information Technology (CBIT)** at **Mindanao State University at Naawan (MSU–Naawan)**.
 
 The system helps the **Office of the Quality Assurance and Management System (OQAMS)**, **CBIT Faculty**, and **AACCUP Accreditors** manage accreditation instruments, evidence submissions, revisions, evaluations, and readiness monitoring across `BSIT`, `BSHM`, `BSHRM`, and `BSMM`.
@@ -26,6 +28,11 @@ The system helps the **Office of the Quality Assurance and Management System (OQ
 - **Prisma ORM & PostgreSQL 19**
 - **JWT Authentication & bcryptjs**
 - **Multer** (document/image evidence uploads up to 25 MB)
+
+### CI/CD & Deployment
+- **GitHub Actions CI** (`.github/workflows/ci.yml`) — automatically runs `npm ci`, ESLint (`npm run lint`), and Vite production build (`npm run build`) on every push and pull request to `main`
+- **Vercel** — production frontend hosting with SPA routing (`vercel.json`)
+- **Docker & Nginx** — containerized deployment configuration (`Dockerfile`, `nginx.conf`)
 
 ## Key Features by Role
 
