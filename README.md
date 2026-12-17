@@ -1,106 +1,111 @@
 # ARCMS – Accreditation Readiness and Compliance Monitoring System
 
-A web-based Accreditation Readiness and Compliance Monitoring System for the College of Business and Information Technology (CBIT) at Mindanao State University at Naawan (MSU–Naawan).
+A web-based Accreditation Readiness and Compliance Monitoring System for the **College of Business and Information Technology (CBIT)** at **Mindanao State University at Naawan (MSU–Naawan)**.
 
-The system aims to help the Office of the Quality Assurance and Management System (OQAMS), CBIT faculty, and AACCUP accreditors manage accreditation-related documents, evidence, and preparation activities.
+The system helps the **Office of the Quality Assurance and Management System (OQAMS)**, **CBIT Faculty**, and **AACCUP Accreditors** manage accreditation instruments, evidence submissions, revisions, evaluations, and readiness monitoring across `BSIT`, `BSHM`, `BSHRM`, and `BSMM`.
 
-## Project Development Progress
+## Live Demo
 
-### Day 1 – November 29, 2026
-**Project Setup and Environment Configuration**
+- **Public Portal (Faculty & Accreditor):** https://arcms-frontend1.vercel.app/login
+- **Create an Account:** https://arcms-frontend1.vercel.app/register
+- **Administrator Console:** https://arcms-frontend1.vercel.app/admin/login
 
-Activities completed:
-- Created the GitHub repository for the ARCMS frontend.
-- Set up the local project environment.
-- Installed and configured the necessary development tools and VS Code extensions.
-- Prepared the project for frontend development.
-- Organized the initial project workspace.
+## Tech Stack
 
-### Day 2 – December 1, 2026
-**Login Page and Administrator Dashboard Development**
+### Frontend (`arcms-frontend`)
+- **Vue 3** (Composition API / `<script setup>`)
+- **Vite 8**
+- **Vue Router 5**
+- **Axios** (JWT API client with demo fallback)
+- **Lucide Vue Next** (icons)
+- **Vue Sonner** (toast notifications)
+- **HTML5 & CSS3** (MSU–Naawan Navy `#000080`, Gold `#FFD700`, White `#FFFFFF`)
 
-Activities completed:
-- Developed the ARCMS Login Page.
-- Added a separate Administrator Sign-in mode.
-- Created the Administrator Dashboard layout.
-- Added the dashboard header, sidebar navigation, and footer.
-- Added sample accreditation readiness summary cards.
-- Added program preparation sections for BSIT, BSHM, BSHRM, and BSMM.
-- Created the User Management interface.
-- Added registered user and account request tabs.
-- Added search and filtering functions for user records.
-- Applied the ARCMS color scheme:
-  - Navy Blue – `#000080`
-  - Gold Yellow – `#FFD700`
-  - White – `#FFFFFF`
-- Added the MSU–Naawan logo.
-- Configured application routing using React Router.
-- Committed and pushed the completed changes to the GitHub `main` branch.
+### Backend (`arcms-backend`)
+- **Node.js & Express**
+- **Prisma ORM & PostgreSQL 19**
+- **JWT Authentication & bcryptjs**
+- **Multer** (document/image evidence uploads up to 25 MB)
 
-## Technologies and Tools
+## Key Features by Role
 
-- React
-- Vite
-- JavaScript
-- HTML
-- CSS
-- React Router
-- Lucide React
-- React Hot Toast
-- Axios
-- Git and GitHub
-- Visual Studio Code
-
-## Current Development Status
-
-The project currently contains a frontend prototype with a Login Page, Administrator Dashboard, and User Management interface.
-
-**Note:** Authentication and account management are currently frontend prototypes. Backend integration and database implementation will be handled in a future development phase.
+- **Authentication & Security**
+  - Public login for CBIT Faculty and AACCUP Accreditors
+  - Separate, hidden Administrator sign-in portal (`/admin/login`) with route protection
+  - Streamlined registration (Full Name + Institutional Email, no username required)
+  - Password visibility (eye) toggles on Login, Registration, Forgot Password, and all Change Password modals
+- **CBIT Faculty Workspace**
+  - Program readiness dashboard, Checklist & Reuse tracking, Upload & Capture (PDF/DOCX/JPG/PNG + camera), Area Compilation (evidence library), Revisions, and My Profile + Change Password
+- **AACCUP Accreditor Portal**
+  - Assigned programs & all 10 AACCUP Areas, Evidence Review & Additional Evidence Requests, Ratings & Feedback, Notifications, and Profile + Change Password
+- **OQAMS Administrator Console**
+  - Program overview & accreditation level promotions (with Promotion History), User Management (including Accreditor multi-program assignments), unified Account Approval & Password Reset Requests, Accreditation Monitoring, Evidence Review & annotations, Internal Rating (1–10 scale with live averages), Revisions, Reports, Checklist Administration, and Profile + Change Password
 
 ## Project Structure
 
 ```text
 src/
 ├── pages/
+│   ├── auth/
+│   │   ├── Login.vue
+│   │   ├── AdminLogin.vue
+│   │   └── Register.vue
 │   ├── admin/
-│   │   ├── AdminDashboard.jsx
-│   │   └── UserManagement.jsx
-│   └── auth/
-│       └── Login.jsx
-│
+│   │   ├── AdminDashboard.vue
+│   │   ├── UserManagement.vue
+│   │   ├── AccountApproval.vue
+│   │   ├── EvidenceReview.vue
+│   │   ├── InternalRating.vue
+│   │   ├── Revisions.vue
+│   │   ├── Reports.vue
+│   │   ├── ChecklistAdministration.vue
+│   │   └── UserProfile.vue
+│   ├── faculty/
+│   │   ├── FacultyDashboard.vue
+│   │   ├── FacultyChecklist.vue
+│   │   ├── FacultyEvidenceUpload.vue
+│   │   ├── FacultyEvidenceLibrary.vue
+│   │   ├── FacultyRevisions.vue
+│   │   ├── FacultyRatingSheet.vue
+│   │   └── FacultyProfile.vue
+│   └── accreditor/
+│       ├── AccreditorDashboard.vue
+│       └── AccreditationChecklist.vue
+├── router/
+│   └── index.js
+├── services/
+│   └── api.js
 ├── styles/
-│   ├── AdminDashboard.css
-│   ├── Login.css
-│   └── UserManagement.css
-│
-├── App.jsx
-└── main.jsx
-
-public/
-└── msu-logo.png
+├── App.vue
+└── main.js
 ```
 
 ## Getting Started
 
-1. Clone the repository.
-2. Open the project folder in Visual Studio Code.
-3. Install the project dependencies:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/nurjussienmacapanton-web/arcms-frontend.git
+   cd arcms-frontend
+   ```
 
-```bash
-npm install
-```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Configure environment variables (copy `.env.example` to `.env`):
+   ```env
+   VITE_API_URL=http://localhost:5000/api
+   ```
 
 4. Start the development server:
-
-```bash
-npm run dev
-```
-
-5. Open the local URL displayed in your terminal.
+   ```bash
+   npm run dev
+   ```
 
 ---
 
 **Project:** ARCMS  
 **Institution:** Mindanao State University at Naawan  
-**College:** College of Business and Information Technology  
+**College:** College of Business and Information Technology (CBIT)  
 **Implementing Office:** Office of the Quality Assurance and Management System (OQAMS)
