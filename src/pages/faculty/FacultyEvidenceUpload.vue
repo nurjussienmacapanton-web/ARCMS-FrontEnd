@@ -178,7 +178,7 @@ const handleSubmit = async () => {
     <div class="evidence-page-heading">
       <div>
         <span>BSIT-DS / UPLOAD &amp; CAPTURE</span>
-        <h2>Upload &amp; capture evidence</h2>
+        <h2>Upload &amp; Capture Evidence</h2>
         <p>
           BSIT-DS · Area I · Upload accreditation supporting documents.
         </p>
