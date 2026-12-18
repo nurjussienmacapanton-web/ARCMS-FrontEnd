@@ -15,12 +15,12 @@ It provides a centralized institutional workspace for the **Office of the Qualit
 ## Tech Stack
 
 ### Frontend (`arcms-frontend`)
-- **Vue 3** (Composition API / `<script setup>`)
+- **React 19**
 - **Vite 8**
-- **Vue Router 5**
+- **React Router 7**
 - **Axios** (JWT API client with built-in demo fallback)
-- **Lucide Vue Next** (UI icons)
-- **Vue Sonner** (toast notifications)
+- **Lucide React** (UI icons)
+- **React Hot Toast** (toast notifications)
 - **HTML5 & CSS3** (MSU–Naawan color scheme: Navy `#000080`, Gold `#FFD700`, White `#FFFFFF`)
 
 ### Backend (`arcms-backend`)
@@ -75,37 +75,35 @@ It provides a centralized institutional workspace for the **Office of the Qualit
 src/
 ├── pages/
 │   ├── auth/
-│   │   ├── Login.vue
-│   │   ├── AdminLogin.vue
-│   │   └── Register.vue
+│   │   ├── Login.jsx
+│   │   ├── AdminLogin.jsx
+│   │   └── Register.jsx
 │   ├── admin/
-│   │   ├── AdminDashboard.vue
-│   │   ├── UserManagement.vue
-│   │   ├── AccountApproval.vue
-│   │   ├── EvidenceReview.vue
-│   │   ├── InternalRating.vue
-│   │   ├── Revisions.vue
-│   │   ├── Reports.vue
-│   │   ├── ChecklistAdministration.vue
-│   │   └── UserProfile.vue
+│   │   ├── AdminDashboard.jsx
+│   │   ├── UserManagement.jsx
+│   │   ├── AccountApproval.jsx
+│   │   ├── EvidenceReview.jsx
+│   │   ├── InternalRating.jsx
+│   │   ├── Revisions.jsx
+│   │   ├── Reports.jsx
+│   │   ├── ChecklistAdministration.jsx
+│   │   └── UserProfile.jsx
 │   ├── faculty/
-│   │   ├── FacultyDashboard.vue
-│   │   ├── FacultyChecklist.vue
-│   │   ├── FacultyEvidenceUpload.vue
-│   │   ├── FacultyEvidenceLibrary.vue
-│   │   ├── FacultyRevisions.vue
-│   │   ├── FacultyRatingSheet.vue
-│   │   └── FacultyProfile.vue
+│   │   ├── FacultyDashboard.jsx
+│   │   ├── FacultyChecklist.jsx
+│   │   ├── FacultyEvidenceUpload.jsx
+│   │   ├── FacultyEvidenceLibrary.jsx
+│   │   ├── FacultyRevisions.jsx
+│   │   ├── FacultyRatingSheet.jsx
+│   │   └── FacultyProfile.jsx
 │   └── accreditor/
-│       ├── AccreditorDashboard.vue
-│       └── AccreditationChecklist.vue
-├── router/
-│   └── index.js
+│       ├── AccreditorDashboard.jsx
+│       └── AccreditationChecklist.jsx
 ├── services/
 │   └── api.js
 ├── styles/
-├── App.vue
-└── main.js
+├── App.jsx
+└── main.jsx
 ```
 
 ## Getting Started
@@ -133,6 +131,7 @@ src/
 
 ## Recent Updates
 
+- Migrated frontend to **React 19 + React Router 7 + Lucide React + React Hot Toast** to align with the ARCMS SRS while preserving all features
 - Standardized the official system title to **ARCMS – An Accreditation Readiness Compliance Monitoring System** across the Login page, browser tab title (`index.html`), and documentation
 - Added **Rating Sheet & Internal Rating Outcome** to the Faculty workspace with OQAMS pre-assessment summary cards, area progress bars, indicator outcome table, and evaluator remarks
 - Updated the Faculty upload page heading to **Upload & Capture Evidence**

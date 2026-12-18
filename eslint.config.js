@@ -1,19 +1,21 @@
 import js from '@eslint/js'
 import globals from 'globals'
-import pluginVue from 'eslint-plugin-vue'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   globalIgnores(['dist']),
-  js.configs.recommended,
-  ...pluginVue.configs['flat/essential'],
   {
-    files: ['**/*.{js,vue}'],
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
     languageOptions: {
       globals: globals.browser,
-    },
-    rules: {
-      'vue/multi-word-component-names': 'off',
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
 ])
